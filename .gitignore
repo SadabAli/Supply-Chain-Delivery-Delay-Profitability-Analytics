@@ -6,3 +6,14 @@
 # Model directory (optional)
 Machine Learning model/
 reports/
+# Secrets
+.streamlit/secrets.toml
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Original model files not needed by the app
+*.pkl
