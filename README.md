@@ -140,27 +140,56 @@ The objective was to understand whether specific periods were associated with hi
 
 Developed and evaluated Random Forest classification models to predict the original `Late_delivery_risk` target available in the dataset.
 
-**Modeling approach:**
+**Modeling Approach:**
 
-1. Prepared the features and target variable.
+1. Prepared input features and the target variable.
 2. Performed a stratified 80:20 train-test split.
 3. Applied frequency encoding to categorical features using training data.
-4. Evaluated a baseline Random Forest model.
-5. Experimented with class weighting.
-6. Applied SMOTE to address class imbalance.
-7. Compared model performance using classification metrics.
-8. Analyzed confusion matrices and feature importance.
+4. Trained and evaluated a baseline Random Forest model.
+5. Performed hyperparameter tuning using RandomizedSearchCV with 3-fold stratified cross-validation.
+6. Evaluated the tuned model using accuracy, precision, recall, F1-score, and a confusion matrix.
+7. Compared baseline and tuned model performance.
 
-**Model experiments:**
+**Hyperparameter Tuning:**
 
-| Model | Accuracy | Late-Class Precision | Late-Class Recall |
-|---|---:|---:|---:|
-| Baseline Random Forest | 75% | 79% | 76% |
-| Class-Weighted Random Forest | 75% | 80% | 76% |
-| SMOTE Random Forest | 74% | 78% | 75% |
-| Reduced-Feature Random Forest | 61% | 65% | 68% |
+Used RandomizedSearchCV to evaluate 25 randomly selected hyperparameter combinations across 3 cross-validation folds, resulting in 75 model fits.
 
-The class-weighted Random Forest was selected for further interpretation because it achieved slightly higher late-class precision than the baseline model.
+The best-performing configuration was:
+
+| Hyperparameter | Selected Value |
+|---|---|
+| n_estimators | 100 |
+| max_depth | None |
+| min_samples_split | 5 |
+| min_samples_leaf | 1 |
+| max_features | None |
+| class_weight | None |
+
+**Model Performance Comparison:**
+
+| Model | Accuracy | Late-Class Precision | Late-Class Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| Baseline Random Forest | 75.0% | 79.4% | 76.2% | 77.8% |
+| **Tuned Random Forest** | **77.1%** | **81.1%** | **78.2%** | **79.7%** |
+
+**Final Tuned Model Evaluation:**
+
+The tuned Random Forest achieved the following results on the held-out test dataset:
+
+- Accuracy: 77.12%
+- Precision (Class 1): 81.14%
+- Recall (Class 1): 78.25%
+- F1-score (Class 1): 79.67%
+- Best Cross-Validation F1-score: 77.92%
+
+**Confusion Matrix:**
+
+| Actual / Predicted | Not Late (0) | Late Risk (1) |
+|---|---:|---:|
+| Not Late (0) | 11,157 | 3,601 |
+| Late Risk (1) | 4,306 | 15,489 |
+
+The tuned Random Forest was selected as the final model because it improved performance across all four evaluation metrics compared with the baseline model.
 
 **Important:** The model predicts the original `Late_delivery_risk` dataset label, not the separately engineered EDA delivery-delay flag (`Is_Delayed`). These are two different target definitions.
 
