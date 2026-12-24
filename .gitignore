@@ -17,3 +17,4 @@ venv/
 
 # Original model files not needed by the app
 *.pkl
+
