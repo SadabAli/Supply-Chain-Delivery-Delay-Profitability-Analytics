@@ -1,0 +1,7 @@
+# Saved machine learning models
+*.joblib
+*.pkl
+*.pickle
+
+# Model directory (optional)
+Machine Learning model/
